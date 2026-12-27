@@ -17,7 +17,11 @@ Fixed (Corrección de errores)
 
 Security (Mejoras de seguridad)
 
-# [0.0.4] - 2026-12-26
+# [0.1.4] - 2026-12-26
+### Added
+- template para items/spells.
+- fondo de papel sepia.
+
 ### Changed
 - readme actualizado.
 

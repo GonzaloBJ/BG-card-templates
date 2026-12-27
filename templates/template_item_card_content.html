@@ -1,0 +1,210 @@
+<style>
+  .spell-card {
+    padding: 3.5mm 5px 4mm;
+  }
+
+  .spell-card .card-content {
+    justify-content: space-between;
+  }
+
+  .spell-card .item-header {
+    text-align: center;
+    width: 100%;
+  }
+
+  .spell-card .item-category {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 2.35mm;
+    letter-spacing: 0.25mm;
+    text-transform: uppercase;
+    line-height: 1.1;
+    padding-bottom: 1.1mm;
+    border-bottom: 0.3mm solid var(--ink);
+    margin-bottom: 1.3mm;
+  }
+
+  .spell-card .item-title {
+    font-family: 'Cinzel', 'EB Garamond', serif;
+    font-weight: 800;
+    font-size: 2.35mm;
+    line-height: 1.02;
+    letter-spacing: 0.12mm;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  .spell-card .item-subtitle {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 2.35mm;
+    letter-spacing: 0.22mm;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-top: 0.8mm;
+  }
+
+  .spell-card .item-components {
+    width: 100%;
+    max-width: 28mm;
+    margin: 0;
+    text-align: left;
+  }
+
+  .spell-card .item-component {
+    font-family: var(--font-body);
+    font-size: 1.55mm;
+    line-height: 1.12;
+    margin: 0;
+  }
+
+  .spell-card .item-component + .item-component {
+    margin-top: 0.2mm;
+  }
+
+  .spell-card .item-illustration-wrap {
+    flex: 1;
+    min-height: 12mm;
+    max-height: 21mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1mm 0;
+  }
+
+  .spell-card .item-illustration {
+    max-width: 92%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: multiply;
+  }
+
+  .spell-card .item-illustration[src=''] {
+    display: none;
+  }
+
+  .spell-card .item-description {
+    width: calc(100% - 10px);
+    font-family: var(--font-body);
+    font-size: 2.55mm;
+    line-height: 1.18;
+    text-align: left;
+    margin: 0 5px;
+  }
+
+  .spell-card .item-effects {
+    margin-top: 1mm;
+  }
+
+  .spell-card .item-effect {
+    font-family: var(--font-body);
+    font-size: 2.35mm;
+    line-height: 1.12;
+    text-align: left;
+    margin: 0.4mm 0 0;
+  }
+
+  .spell-card .item-footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 2mm;
+    margin-top: 1mm;
+  }
+
+  .spell-card .spell-values {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.2mm;
+  }
+
+  .spell-card .spell-value {
+    min-width: 8mm;
+    border: 0.3mm solid var(--ink);
+    border-radius: 1mm;
+    text-align: center;
+    padding: 0.5mm 1mm 0.3mm;
+  }
+
+  .spell-card .spell-value-label {
+    display: block;
+    font-size: 1.55mm;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .spell-card .spell-value-number {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 3mm;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .spell-card.back .card-content {
+    justify-content: space-between;
+  }
+
+  .spell-card.back .back-header {
+    text-align: center;
+  }
+
+  .spell-card.back .item-illustration-wrap {
+    max-height: 48mm;
+  }
+</style>
+
+<article class="card front spell-card">
+  <div class="card-content">
+    <header class="item-header">
+      <div class="item-category">{{ frontCard.subtitle }}</div>
+      <h1 class="item-title">{{ frontCard.title }}</h1>
+    </header>
+
+    <div class="item-illustration-wrap">
+      <img
+        class="item-illustration"
+        src="{{ frontCard.sections.image }}"
+        alt="{{ frontCard.title }}"
+      />
+    </div>
+
+    <div>
+      <p class="item-description">{{ frontCard.sections.description }}</p>
+      <div class="item-effects">{{ frontCard.sections.effects }}</div>
+    </div>
+
+    <footer class="item-footer">
+      <div class="item-components">{{ frontCard.sections.components }}</div>
+      <div class="spell-values">
+        <div class="spell-value">
+          <span class="spell-value-label">Nivel</span>
+          <span class="spell-value-number">{{ frontCard.sections.level }}</span>
+        </div>
+        <div class="spell-value">
+          <span class="spell-value-label">Coste</span>
+          <span class="spell-value-number">{{ frontCard.sections.cost }}</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</article>
+
+{{ TWO_SIDED }}
+<article class="card back spell-card">
+  <div class="card-content">
+    <header class="back-header">
+      <h1 class="item-title">{{ backCard.title }}</h1>
+      <div class="item-subtitle">&bull; {{ backCard.subtitle }} &bull;</div>
+    </header>
+
+    <div class="item-illustration-wrap">
+      <img
+        class="item-illustration"
+        src="{{ backCard.image }}"
+        alt="{{ backCard.title }}"
+      />
+    </div>
+  </div>
+</article>

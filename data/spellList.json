@@ -3,14 +3,14 @@
         "cardSize": "miniEuro",
         "isLandscapeCard": false,
         "twoSidedCard": true,
-        "multipleCardPrintMatrix": "4x4",
-        "paperSize": "letter"
+        "multipleCardPrintMatrix": "2x2",
+        "paperSize": "A4"
     },
     "backCard": [
         {
             "title": "Conjuro Brillante",
             "subtitle": "Magia",
-            "image": "../images/brightMagic.png"
+            "image": "../images/bg-bright-magic.png"
         }
     ],
     "frontCard": [

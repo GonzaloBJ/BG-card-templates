@@ -82,7 +82,7 @@ def obtener_valor_anidado(data, path):
 
     for key in path.split("."):
         if not isinstance(value, dict) or key not in value:
-            return f"{{{{ {path} }}}}"
+            return ""
 
         value = value[key]
 
@@ -162,6 +162,24 @@ def generar_combate_cuerpo_a_cuerpo(melee):
     </div>
     """
 
+def unir_lista_inline(items):
+    """Convierte una lista en texto separado por viñetas."""
+    if not isinstance(items, list):
+        return items
+
+    return " &nbsp; ".join(f"&bull; {item}" for item in items)
+
+
+def unir_lista_html(items, class_name="item-effect"):
+    """Convierte una lista en párrafos HTML."""
+    if not isinstance(items, list):
+        return items
+
+    return "".join(
+        f'<p class="{class_name}">{item}</p>'
+        for item in items
+    )
+
 # ============================================================
 # PROCESAMIENTO DE DATOS DE LAS CARTAS
 # ============================================================
@@ -213,6 +231,16 @@ def transformar_secciones(data):
             sections["meleeCombatHtml"] = generar_combate_cuerpo_a_cuerpo(
                 sections["meleeCombat"]
             )
+
+        if "components" in sections:
+            sections["components"] = unir_lista_html(
+                [f"&bull; {component}" for component in sections["components"]],
+                "item-component",
+            )
+
+        if "effects" in sections:
+            sections["effects"] = unir_lista_html(sections["effects"])
+            
         transformed_fronts.append(front)
 
     transformed_backs = []
@@ -316,7 +344,7 @@ def generar_estilos(meta, config, data):
         .print-matrix {{
             display: grid;
             grid-template-columns: repeat({cols}, {card_w});
-            grid-template-rows: repeat({rows}, auto);
+            grid-template-rows: repeat({rows}, {card_h});
             background-color: white;
             gap: 4mm;
             justify-content: center;
@@ -391,10 +419,14 @@ def insertar_caras(html, quest_template, data, meta):
 
     rendered_backs = []
     if two_sided and back_template.strip():
+        if len(back_cards) == 1 and len(front_cards) > 1:
+            back_cards = [deepcopy(back_cards[0]) for _ in range(len(front_cards))]
+
         for card in back_cards:
             single_data = deepcopy(data)
             single_data["backCard"] = card
             rendered_backs.append(reemplazar_variables(back_template, single_data))
+
         while len(rendered_backs) < len(rendered_fronts):
             rendered_backs.append("")
 
@@ -428,6 +460,18 @@ def insertar_caras(html, quest_template, data, meta):
                 </div>
             </section>
             """)
+
+    static_front_pattern = re.compile(
+        r'<section class="sheet">\s*'
+        r'<div class="print-matrix">\s*'
+        r'\{\{\s*FRONTCARD\s*\}\}\s*'
+        r'</div>\s*'
+        r'</section>',
+        re.IGNORECASE,
+    )
+
+    if static_front_pattern.search(html):
+        html = static_front_pattern.sub("{{ FRONTCARD }}", html)
 
     html = html.replace("{{ FRONTCARD }}", "".join(front_sheets))
     html = html.replace("{{ BACKCARD }}", "".join(back_sheets))
