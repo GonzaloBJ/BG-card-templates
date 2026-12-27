@@ -180,6 +180,30 @@ def unir_lista_html(items, class_name="item-effect"):
         for item in items
     )
 
+
+def generar_indicador_coste(cost):
+    """Devuelve una i para conjuros gratuitos o monedas y valor para otros."""
+    if cost is None or str(cost).strip() == "":
+        return '<span class="spell-cost-free" aria-label="Inicial">i</span>'
+
+    try:
+        is_free = float(cost) == 0
+    except (TypeError, ValueError):
+        is_free = False
+
+    if is_free:
+        return '<span class="spell-cost-free" aria-label="Inicial">i</span>'
+
+    return f'''
+    <svg class="spell-cost-icon" viewBox="0 0 24 20" role="img" aria-label="Coste en monedas">
+      <ellipse cx="8" cy="5" rx="5.5" ry="3" fill="none" stroke="currentColor" stroke-width="1.8" />
+      <path d="M2.5 5v6c0 1.7 2.5 3 5.5 3 1 0 1.9-.15 2.7-.42M13.5 5v2" fill="none" stroke="currentColor" stroke-width="1.8" />
+      <ellipse cx="16" cy="11" rx="5.5" ry="3" fill="none" stroke="currentColor" stroke-width="1.8" />
+      <path d="M10.5 11v5c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-5" fill="none" stroke="currentColor" stroke-width="1.8" />
+    </svg>
+    <span class="spell-value-number">{cost}</span>
+    '''
+
 # ============================================================
 # PROCESAMIENTO DE DATOS DE LAS CARTAS
 # ============================================================
@@ -235,11 +259,15 @@ def transformar_secciones(data):
         if "components" in sections:
             sections["components"] = unir_lista_html(
                 [f"&bull; {component}" for component in sections["components"]],
-                "item-component",
+                "item-effect",
             )
 
         if "effects" in sections:
             sections["effects"] = unir_lista_html(sections["effects"])
+
+        sections["costIndicator"] = generar_indicador_coste(
+            sections.get("cost")
+        )
             
         transformed_fronts.append(front)
 

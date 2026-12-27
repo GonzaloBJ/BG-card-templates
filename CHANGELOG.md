@@ -6,16 +6,15 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/)
 y este proyecto adhiere a [Versionado Semántico](https://semver.org/lang/es/).
 
 Added (Nuevas características)
-
 Changed (Cambios en funcionalidades existentes)
-
 Deprecated (Funcionalidades que dejarán de usarse)
-
 Removed (Funcionalidades eliminadas)
-
 Fixed (Corrección de errores)
-
 Security (Mejoras de seguridad)
+
+# [0.1.5] - 2026-12-27
+### Added
+- template items/spells mejorados los textos y sin imagen.
 
 # [0.1.4] - 2026-12-26
 ### Added

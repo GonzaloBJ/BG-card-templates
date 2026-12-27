@@ -4,7 +4,7 @@
   }
 
   .spell-card .card-content {
-    justify-content: space-between;
+    justify-content: flex-start;
   }
 
   .spell-card .item-header {
@@ -19,6 +19,8 @@
     line-height: 1.1;
     font-size: 2.35mm !important;
     text-transform: none !important;
+    padding-bottom: 1.1mm !important;
+    margin-bottom: 1.3mm !important;
   }
 
   .spell-card .item-title {
@@ -40,7 +42,7 @@
   .spell-card .item-components {
     width: 100%;
     max-width: 28mm;
-    margin: 0;
+    margin: 0 0 3mm;
     text-align: left;
   }
 
@@ -48,6 +50,7 @@
     font-family: var(--font-body);
     font-size: 1.55mm;
     line-height: 1.12;
+    text-align: justify;
     margin: 0;
   }
 
@@ -82,20 +85,38 @@
     font-family: var(--font-body);
     font-size: 2.55mm;
     line-height: 1.18;
-    text-align: left;
-    margin: 0 5px;
+    text-align: justify;
+    margin: 0 5px 3mm;
+    padding-bottom: 3mm;
+    border-bottom: 0.2mm solid var(--ink);
   }
 
   .spell-card .item-effects {
-    margin-top: 1mm;
+    width: calc(100% - 10mm);
+    margin: 1mm auto 3mm;
+    text-align: center;
+    padding-bottom: 3mm;
+    border-bottom: 0.2mm solid var(--ink);
   }
 
   .spell-card .item-effect {
+    position: relative;
     font-family: var(--font-body);
     font-size: 2.35mm;
     line-height: 1.12;
-    text-align: left;
+    text-align: justify;
+    text-align-last: left;
+    padding-left: 3mm;
     margin: 0.4mm 0 0;
+  }
+
+  .spell-card .item-effect::before {
+    content: "★";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 2.2mm;
+    line-height: 1.12;
   }
 
   .spell-card .item-footer {
@@ -103,7 +124,7 @@
     grid-template-columns: 1fr auto;
     align-items: end;
     gap: 2mm;
-    margin-top: 1mm;
+    margin-top: auto;
   }
 
   .spell-card .spell-values {
@@ -114,8 +135,6 @@
 
   .spell-card .spell-value {
     min-width: 8mm;
-    border: 0.3mm solid var(--ink);
-    border-radius: 1mm;
     text-align: center;
     padding: 0.5mm 1mm 0.3mm;
   }
@@ -127,24 +146,54 @@
     text-transform: uppercase;
   }
 
+  .spell-card .spell-cost-icon {
+    display: block;
+    width: 3mm;
+    height: 2.5mm;
+    margin: 0 auto 0.3mm;
+    color: var(--ink);
+  }
+
+  .spell-card .spell-cost-free {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 5mm;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 2.5mm;
+  }
+
   .spell-card .spell-value-number {
     display: block;
-    font-family: 'Cinzel', serif;
     font-size: 3mm;
     font-weight: 800;
     line-height: 1;
   }
 
   .spell-card.back .card-content {
-    justify-content: space-between;
+    position: relative;
+    justify-content: flex-start;
   }
 
   .spell-card.back .back-header {
+    position: relative;
+    z-index: 1;
     text-align: center;
   }
 
   .spell-card.back .item-illustration-wrap {
-    max-height: 48mm;
+    position: absolute;
+    inset: 0;
+    max-height: none;
+    min-height: 0;
+  }
+
+  .spell-card.back .item-illustration {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
   }
 </style>
 
@@ -152,33 +201,19 @@
   <div class="card-content">
     <header class="item-header">
       <div class="title item-title">{{ frontCard.title }}</div>
-      <div class="subtitle item-category">{{ frontCard.subtitle }}</div>
-      
+      <div class="subtitle item-category">{{ frontCard.subtitle }}</div>      
     </header>
-
-    <div class="item-illustration-wrap">
-      <img
-        class="item-illustration"
-        src="{{ frontCard.sections.image }}"
-        alt="{{ frontCard.title }}"
-      />
-    </div>
 
     <div>
       <p class="item-description">{{ frontCard.sections.description }}</p>
       <div class="item-effects">{{ frontCard.sections.effects }}</div>
+      <div class="item-effects">{{ frontCard.sections.components }}</div>
     </div>
 
     <footer class="item-footer">
-      <div class="item-components">{{ frontCard.sections.components }}</div>
       <div class="spell-values">
         <div class="spell-value">
-          <span class="spell-value-label">Nivel</span>
-          <span class="spell-value-number">{{ frontCard.sections.level }}</span>
-        </div>
-        <div class="spell-value">
-          <span class="spell-value-label">Coste</span>
-          <span class="spell-value-number">{{ frontCard.sections.cost }}</span>
+          {{ frontCard.sections.costIndicator }}
         </div>
       </div>
     </footer>

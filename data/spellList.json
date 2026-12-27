@@ -1,6 +1,6 @@
 {
     "meta": {
-        "cardSize": "miniEuro",
+        "cardSize": "standardPerfect",
         "isLandscapeCard": false,
         "twoSidedCard": true,
         "multipleCardPrintMatrix": "2x2",
@@ -73,7 +73,7 @@
                 ],
                 "description": "El hechicero coloca sus manos sobre las heridas abiertas de un camarada caído y hace que su dolor se transmita a su cuerpo, para ser consumido por la fuerza de su magia.",
                 "effects": [
-                    "&bull; Mediante este conjuro, el hechicero puede cuerar cualquier <em>Herida</em> sifrida por cualquier miniatura, incluido él mismo.",
+                    "&bull; Mediante este conjuro, el hechicero puede curar cualquier <em>Herida</em> sifrida por cualquier miniatura, incluido él mismo.",
                     "&bull; No puede haber nadie más que el camarada herido, en la <em>Zona Mortal</em> del hechicero cuando invoque este conjuro."
                 ],
                 "level": 0,
@@ -93,7 +93,7 @@
                     "&bull; Si la puerta conduce a un área no explorada de la mazmorra y los héroes deciden abrirla, primero deberá tirarse un dado. Con un <em>4 o menos</em>, sólo hay roca sólida al otro lado. Con un <em>resultado mayor</em>, deberá generarse un área de mazmorra tras la puerta según el procedimiento normal."
                 ],
                 "level": 1,
-                "cost": 1
+                "cost": 250
             }
         },
         {
@@ -110,7 +110,7 @@
                     "&bull; Si el hechicero supera un <em>Chequeo de Inteligencia</em>, este personaje vuelve a la vida con todas sus características a plena potencia. Si el chequeo fracasa, el alma del héroe muerto será a su vez condenada a una agónica destrucción."
                 ],
                 "level": 1,
-                "cost": 1
+                "cost": 200
             }
         },
         {
@@ -126,7 +126,7 @@
                     "&bull; El efecto del conjuro concluye cuando se inicie el siguiente <em>Turno de Exploración</em>."
                 ],
                 "level": 1,
-                "cost": 1
+                "cost": 175
             }
         },
         {
@@ -142,7 +142,7 @@
                     "&bull; El hechicero debe poder trazar una <em>Línea de Visión</em> sin obstrucciones hasta la sección de mazmorra seleccionada para poder invocar este conjuro."
                 ],
                 "level": 1,
-                "cost": 1
+                "cost": 150
             }
         }
     ]
