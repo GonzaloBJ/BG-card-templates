@@ -17,6 +17,10 @@ Fixed (Corrección de errores)
 
 Security (Mejoras de seguridad)
 
+# [0.0.4] - 2026-12-26
+### Changed
+- readme actualizado.
+
 # [0.0.3] - 2026-11-24
 ### Added
 - template basico para items/spells.
