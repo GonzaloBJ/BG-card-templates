@@ -13,25 +13,18 @@
   }
 
   .spell-card .item-category {
-    font-family: var(--font-body);
-    font-weight: 700;
-    font-size: 2.35mm;
+    font-weight: 400 !important;
+    width: auto !important;
     letter-spacing: 0.25mm;
-    text-transform: uppercase;
     line-height: 1.1;
-    padding-bottom: 1.1mm;
-    border-bottom: 0.3mm solid var(--ink);
-    margin-bottom: 1.3mm;
+    font-size: 2.35mm !important;
+    text-transform: none !important;
   }
 
   .spell-card .item-title {
-    font-family: 'Cinzel', 'EB Garamond', serif;
-    font-weight: 800;
-    font-size: 2.35mm;
-    line-height: 1.02;
-    letter-spacing: 0.12mm;
-    text-transform: uppercase;
-    margin: 0;
+    padding-bottom: 1.1mm !important;
+    border-bottom: 0.3mm solid var(--ink) !important;
+    margin-bottom: 1.3mm !important;
   }
 
   .spell-card .item-subtitle {
@@ -158,8 +151,9 @@
 <article class="card front spell-card">
   <div class="card-content">
     <header class="item-header">
-      <div class="item-category">{{ frontCard.subtitle }}</div>
-      <h1 class="item-title">{{ frontCard.title }}</h1>
+      <div class="title item-title">{{ frontCard.title }}</div>
+      <div class="subtitle item-category">{{ frontCard.subtitle }}</div>
+      
     </header>
 
     <div class="item-illustration-wrap">
@@ -195,7 +189,7 @@
 <article class="card back spell-card">
   <div class="card-content">
     <header class="back-header">
-      <h1 class="item-title">{{ backCard.title }}</h1>
+      <h1 class="title item-title">{{ backCard.title }}</h1>
       <div class="item-subtitle">&bull; {{ backCard.subtitle }} &bull;</div>
     </header>
 
