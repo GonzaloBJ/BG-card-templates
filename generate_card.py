@@ -257,10 +257,7 @@ def transformar_secciones(data):
             )
 
         if "components" in sections:
-            sections["components"] = unir_lista_html(
-                [f"&bull; {component}" for component in sections["components"]],
-                "item-effect",
-            )
+            sections["components"] = unir_lista_html(sections["components"], "item-component")
 
         if "effects" in sections:
             sections["effects"] = unir_lista_html(sections["effects"])

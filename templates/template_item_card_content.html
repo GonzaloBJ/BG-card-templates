@@ -40,22 +40,31 @@
   }
 
   .spell-card .item-components {
-    width: 100%;
-    max-width: 28mm;
-    margin: 0 0 3mm;
-    text-align: left;
+    position: relative;
+    width: calc(100% - 10mm);
+    margin: 1mm auto 3mm;
+    text-align: center;
+    padding-bottom: 3mm;
   }
 
   .spell-card .item-component {
+    position: relative;
     font-family: var(--font-body);
-    font-size: 1.55mm;
+    font-size: 2.35mm;
     line-height: 1.12;
     text-align: justify;
-    margin: 0;
+    text-align-last: left;
+    padding-left: 3mm;
+    margin: 0.4mm 0 0;
   }
 
-  .spell-card .item-component + .item-component {
-    margin-top: 0.2mm;
+  .spell-card .item-component::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 2.2mm;
+    line-height: 1.12;
   }
 
   .spell-card .item-illustration-wrap {
@@ -91,12 +100,28 @@
     border-bottom: 0.2mm solid var(--ink);
   }
 
+  .spell-card .subtitle-component {
+    width: calc(100% - 10px);
+    margin: 0 5px;
+  }
+
   .spell-card .item-effects {
+    position: relative;
     width: calc(100% - 10mm);
     margin: 1mm auto 3mm;
     text-align: center;
     padding-bottom: 3mm;
+  }
+
+  .spell-card .item-components::after,
+  .spell-card .item-effects::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: calc(100% + 10mm - 10px);
     border-bottom: 0.2mm solid var(--ink);
+    transform: translateX(-50%);
   }
 
   .spell-card .item-effect {
@@ -207,7 +232,8 @@
     <div>
       <p class="item-description">{{ frontCard.sections.description }}</p>
       <div class="item-effects">{{ frontCard.sections.effects }}</div>
-      <div class="item-effects">{{ frontCard.sections.components }}</div>
+      <div class="subtitle subtitle-component">Componentes</div>
+      <div class="item-components">{{ frontCard.sections.components }}</div>
     </div>
 
     <footer class="item-footer">

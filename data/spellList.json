@@ -23,8 +23,8 @@
                 ],
                 "description": "Tras lanzar al aire el polvo, las gesticulaciones del hechicero hacen que este se solidifique en un caparazón de relucionetes escamas rojizas alrededor del blanco del hechizo.",
                 "effects": [
-                    "&bull; Este conjuro puede ser invocado sobre cualquier miniatura en la <em>Zona Mortal</em> del Mago.",
-                    "&bull; Debera añadirse un <strong>+1</strong> a la <strong>Dureza</strong> de dicah miniatura hasta el siguiente <em>Turno de Exploración</em>."
+                    "Este conjuro puede ser invocado sobre cualquier miniatura en la <em>Zona Mortal</em> del Mago.",
+                    "Debera añadirse un <strong>+1</strong> a la <strong>Dureza</strong> de dicah miniatura hasta el siguiente <em>Turno de Exploración</em>."
                 ],
                 "level": 0,
                 "cost": 0
@@ -39,9 +39,9 @@
                 ],
                 "description": "El hechicero proyecta una chisporreante bola de fuego hacia el enemigo, que queda engullido en un torbellino de llamas blancas. Con este ojo el hechicero puede ver secciones de la mazmorra que no hayan sido aún exploradas.",
                 "effects": [
-                    "&bull; Sitúa un marcador de bola de fuego en cualquier área en un radio de 12 casillas dentro de la <em>Linea de Visión</em> del hechicero que ha invocado el conjuro (como si se tratase un ataque a distancia).",
-                    "&bull; Cualquier miniatura amiga o nemeiga que se encuentre donde es colocado el marcador es alcanzada automáticamente.",
-                    "&bull; Deberá efectuarse una <em>Tirada de Heridas</em> de <strong>5 dados</strong> para determinar los daños que sufren las víctimas de este conjuro."
+                    "Sitúa un marcador de bola de fuego en cualquier área en un radio de 12 casillas dentro de la <em>Linea de Visión</em> del hechicero que ha invocado el conjuro (como si se tratase un ataque a distancia).",
+                    "Cualquier miniatura amiga o nemeiga que se encuentre donde es colocado el marcador es alcanzada automáticamente.",
+                    "Deberá efectuarse una <em>Tirada de Heridas</em> de <strong>5 dados</strong> para determinar los daños que sufren las víctimas de este conjuro."
                 ],
                 "level": 0,
                 "cost": 0
@@ -56,9 +56,9 @@
                 ],
                 "description": "Derramando tan solo un poco de sangre, se abre un ojo en la frente del hechicero, un ojo sin blanco ni iris, que refulge con una brillante luz verduzca.",
                 "effects": [
-                    "&bull; El hechicero debe elegir cualquier área que no haya sido aún explorada (tras una puerta, o al otro lado de un cruce, por ejemplo) y el <strong>DJ</strong> deberá generar el área elegida de la mazmorra mediante el procedimiento normal.",
-                    "&bull; Si hay algún monstruo, éste no sbrá en ningún momento que está siendo espiado.",
-                    "&bull; Si Posteriormente los Héroes penetran en un área que haya sido explorada mediante este conjuro, tendrán un <strong>+3</strong> en la <em>Tirada de Sorpresa</em> efectuada por el lider."
+                    "El hechicero debe elegir cualquier área que no haya sido aún explorada (tras una puerta, o al otro lado de un cruce, por ejemplo) y el <strong>DJ</strong> deberá generar el área elegida de la mazmorra mediante el procedimiento normal.",
+                    "Si hay algún monstruo, éste no sbrá en ningún momento que está siendo espiado.",
+                    "Si Posteriormente los Héroes penetran en un área que haya sido explorada mediante este conjuro, tendrán un <strong>+3</strong> en la <em>Tirada de Sorpresa</em> efectuada por el lider."
                 ],
                 "level": 0,
                 "cost": 0
@@ -73,8 +73,8 @@
                 ],
                 "description": "El hechicero coloca sus manos sobre las heridas abiertas de un camarada caído y hace que su dolor se transmita a su cuerpo, para ser consumido por la fuerza de su magia.",
                 "effects": [
-                    "&bull; Mediante este conjuro, el hechicero puede curar cualquier <em>Herida</em> sifrida por cualquier miniatura, incluido él mismo.",
-                    "&bull; No puede haber nadie más que el camarada herido, en la <em>Zona Mortal</em> del hechicero cuando invoque este conjuro."
+                    "Mediante este conjuro, el hechicero puede curar cualquier <em>Herida</em> sifrida por cualquier miniatura, incluido él mismo.",
+                    "No puede haber nadie más que el camarada herido, en la <em>Zona Mortal</em> del hechicero cuando invoque este conjuro."
                 ],
                 "level": 0,
                 "cost": 0
@@ -89,8 +89,8 @@
                 ],
                 "description": "El hechicero cierra su puño con fuertemente y este aparecerá envuelto en un halo de luz caliente. Tras ello el hechicero abrirá su mano, lo que le costará un enorme esfuerzo, como si la tuviera dentro de una roca. Cuando la haya abierto, el hechicero habrá creado una puerta allí donde antes no había ninguna.",
                 "effects": [
-                    "&bull; El jugador que controle al hechicero puede colocar una puerta en cualquier pared de la sección en la que se encuentre en hechicero.",
-                    "&bull; Si la puerta conduce a un área no explorada de la mazmorra y los héroes deciden abrirla, primero deberá tirarse un dado. Con un <em>4 o menos</em>, sólo hay roca sólida al otro lado. Con un <em>resultado mayor</em>, deberá generarse un área de mazmorra tras la puerta según el procedimiento normal."
+                    "El jugador que controle al hechicero puede colocar una puerta en cualquier pared de la sección en la que se encuentre en hechicero.",
+                    "Si la puerta conduce a un área no explorada de la mazmorra y los héroes deciden abrirla, primero deberá tirarse un dado. Con un <em>4 o menos</em>, sólo hay roca sólida al otro lado. Con un <em>resultado mayor</em>, deberá generarse un área de mazmorra tras la puerta según el procedimiento normal."
                 ],
                 "level": 1,
                 "cost": 250
@@ -104,10 +104,10 @@
                     "Pluma de Fénix",
                     "Diente de Dragón"
                 ],
-                "description": "Desde lo más profundo de tu ser, el hechicero lanza un grito que se extiende por el vacío eterno y que sólo puede ser oído por el alma de un camarada caído, devolviéndola de nuevo al cuerpo que antes abandonara. De esta forma el hechicero puede resucitar a un personaje muerto.",
+                "description": "Desde lo más profundo de su ser, el hechicero lanza un grito que se extiende por el vacío eterno y que sólo puede ser oído por el alma de un camarada caído, devolviéndola de nuevo al cuerpo que antes abandonara. De esta forma el hechicero puede resucitar a un personaje muerto.",
                 "effects": [
-                    "&bull; Este conjúro sólo se puede lanzar en el turno siguiente a la muerte del personaje.",
-                    "&bull; Si el hechicero supera un <em>Chequeo de Inteligencia</em>, este personaje vuelve a la vida con todas sus características a plena potencia. Si el chequeo fracasa, el alma del héroe muerto será a su vez condenada a una agónica destrucción."
+                    "Este conjúro sólo se puede lanzar en el turno siguiente a la muerte del personaje.",
+                    "Si el hechicero supera un <em>Chequeo de Inteligencia</em>, este personaje vuelve a la vida con todas sus características a plena potencia. Si el chequeo fracasa, el alma del héroe muerto será a su vez condenada a una agónica destrucción."
                 ],
                 "level": 1,
                 "cost": 200
@@ -122,8 +122,8 @@
                 ],
                 "description": "Este conjuro transforma las manos del hechicero, que empiezan a arder con una intensa llama mágica, una terrible energía que no consume carne, aunque si parece ennegrecerla durante el tiempo en que transcurre el conjuro.",
                 "effects": [
-                    "&bull; Si en cualquier <em>>Turno de Combate</em> posterior el hechicero consigue impactar a un enemigo en combate, ese enemigo pierde automáticamente tantas <em>Heridas</em> como aparezcan en una tirada de <strong>1D12</strong>. No tires dados de daño de forma normal.",
-                    "&bull; El efecto del conjuro concluye cuando se inicie el siguiente <em>Turno de Exploración</em>."
+                    "Si en cualquier <em>>Turno de Combate</em> posterior el hechicero consigue impactar a un enemigo en combate, ese enemigo pierde automáticamente tantas <em>Heridas</em> como aparezcan en una tirada de <strong>1D12</strong>. No tires dados de daño de forma normal.",
+                    "El efecto del conjuro concluye cuando se inicie el siguiente <em>Turno de Exploración</em>."
                 ],
                 "level": 1,
                 "cost": 175
@@ -138,11 +138,78 @@
                 ],
                 "description": "Las complicadas palabras y gestos que componen este conjuro se deben pronunciar rápidamente, como si se estuviera coriendo para vencer algún destino desesperado. Pero la invocación también exige interrumpirse bruscamente en un momento crítico y por un instante el hechicero quedará como congelado, e incluso su corazón se detendrá cuando la energía mágica fluya a través de sus manos.",
                 "effects": [
-                    "&bull; Luego, durante <strong>1 turno</strong>, ning[un enemigo en la sección de mazmorra que decida el hechicero podrá moverse ni atacar.",
-                    "&bull; El hechicero debe poder trazar una <em>Línea de Visión</em> sin obstrucciones hasta la sección de mazmorra seleccionada para poder invocar este conjuro."
+                    "Luego, durante <strong>1 turno</strong>, ning[un enemigo en la sección de mazmorra que decida el hechicero podrá moverse ni atacar.",
+                    "El hechicero debe poder trazar una <em>Línea de Visión</em> sin obstrucciones hasta la sección de mazmorra seleccionada para poder invocar este conjuro."
                 ],
                 "level": 1,
                 "cost": 150
+            }
+        },
+        {
+            "title": "Huída",
+            "subtitle": "Conjuro Brillante",
+            "sections": {
+                "components": [
+                    "Polvo de Dragón Rojo"
+                ],
+                "description": "Extraños zarcillos de energía mágica brotan de las puntas de los dedos y de las palmas de las manos del hechicero cuandoinvoca este conjuro; estos se agitan hacia la víctima comoel restallido de un látigo. Cuando impactan causan una breve y cegadora agonía, seguida luego de un desesperado deseo de correr a cualquier lugar lejos de ese dolor insoportable.",
+                "effects": [
+                    "El hechicero puede invocar este conjuro sobre cualquier miniatura a la que pueda trazar una <em>Línea de Visión</em> total o parcial antes de que esta se mueva.",
+                    "El jugador que controla al hechicero puede hacer correr a la víctima en la direccipon que quiera."
+                ],
+                "level": 1,
+                "cost": 0
+            }
+        },
+        {
+            "title": "Infierno de Condenación",
+            "subtitle": "Conjuro Brillante",
+            "sections": {
+                "components": [
+                    "Polvo de Fuego",
+                    "Diente de Dragón"
+                ],
+                "description": "De las extendidas manos del hechicero surge una tormenta de fuego, que puede reducir a un hombre a cenizas en pocos segundos.",
+                "effects": [
+                    "Coloca un marcador de bola de fuego en cualquier parte de un radio de <strong>12 casillas</strong> dentro de la <em>Línea de Visión</em> del hechicero que ha invocado el conjuro (como si se tratase de un ataque a distancia).",
+                    "Cualquier miniatura, amiga o enemiga que se encuentre donde es colocado el marcador será alcanzada automáticamente.",
+                    "Deberá efectuarse una <em>Tirada de Heridas</em> con <strong>7 D12</strong> para determinar el efecto del conjuro.",
+                    "Antes de invocar el conjuro, el hechicero debe superar un <em>Chequeo de Inteligencia</em>, si fracasa sólo se emplearán <strong>5 D12</strong> en la <em>Tirada de Herídas</em>."
+                ],
+                "level": 1,
+                "cost": 0
+            }
+        },
+        {
+            "title": "Viento Veloz",
+            "subtitle": "Conjuro Brillante",
+            "sections": {
+                "components": [
+                    "Polvo de Fuego"
+                ],
+                "description": "Cuando se pronuncian las últimas palabras del conjuro, el aire alrededor del hechicero parece congelarse y se vuelve ligeramnete opaco. Al otro lado de esa masa cristalina todo se mueve muy despacio. El aura viaja con el hechicero cuando este se mueve.",
+                "effects": [
+                    "Durante <strong>1 Turno</strong>, el hechicero y algunos más pueden moverse muy rápidamente.",
+                    "Tira <strong>1 D12</strong> y divide el resultado y divide el resultado entre 2 (redondeado hacia arriba). Este es el número de personajes que se pueden mover hasta un maximo de <strong>18</strong> casillas (si es un <em>Turno de Exploración</em>) o doble de su característica de <em>Velocidad</em> (si es un <em>Turno de Combate</em>)."
+                ],
+                "level": 1,
+                "cost": 0
+            }
+        },
+        {
+            "title": "Coraje",
+            "subtitle": "Conjuro Brillante",
+            "sections": {
+                "components": [
+                    "Llave de Plata"
+                ],
+                "description": "Los poderes maágicos de los que extrae su energía este conjuro províenen de fuentes muy peligrosas, hasta tal punto que el hechicero que lo invoque podrá ver, aterrorizado, las formas de malignas criaturas fantasmagóricas que tratan de esclavizar su cuerpo y su alma, luchando por desgarrar su carne. Luego, en un instante todo el terror se desvanece.",
+                "effects": [
+                    "El hechicero puede invocar este conjuro sobre sí mismo o sobre cualquier otra miniatura en su <em>Zona Mortal</em>.",
+                    "Automáticamente la <em>Bravura</em> de ese personaje será <strong>12</strong> hasta el principio del siguiente <em>Turno de Exploración</em>."
+                ],
+                "level": 1,
+                "cost": 0
             }
         }
     ]
