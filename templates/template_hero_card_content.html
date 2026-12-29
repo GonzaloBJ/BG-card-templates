@@ -15,195 +15,324 @@
       min-height: 0;
     }
 
-    .hero-card .hero-name {
-      text-align: center;
-      font-family: var(--font-title);
-      font-size: 3mm;
-      font-weight: 900;
-      line-height: 1.05;
-      text-transform: uppercase;
-      border-bottom: 0.3mm solid var(--ink);
-      padding-bottom: 0.8mm;
-      margin-bottom: 0.8mm;
-    }
-
-    .hero-card .hero-subtitle {
-      text-align: center;
-      width: auto !important;
-      margin: 0 auto 1mm;
-      font-size: 2mm;
-    }
-
-    .hero-card .hero-portrait {
-      height: 54mm;
+    .hero-card .hero-header {
+      height: 15mm;
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
+      border-bottom: 0.25mm solid var(--ink);
+      margin-bottom: 1mm;
+    }
+
+    .hero-card .hero-title-wrap {
+      text-align: center;
+    }
+
+    .hero-card .hero-name {
+      border: none;
+      margin: 0;
+      padding: 0;
+      font-size: 3.5mm;
+    }
+
+    .hero-card .hero-subtitle {
+      margin: 0.4mm auto 0;
+      width: auto !important;
+      font-size: 1.7mm;
+    }
+
+    .hero-card .hero-badge {
+      position: absolute;
+      left: 0;
+      top: 1mm;
+      width: 19mm;
+      height: 19mm;
+      border: 0.55mm solid #9a7a35;
+      border-radius: 50%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 0 0 0.8mm #f4ecd4, inset 0 0 0 0.35mm #9a7a35;
+      z-index: 3;
+    }
+
+    .hero-card .badge-stat {
+      min-width: 0;
+      font-size: 1.65mm;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .hero-card .badge-stat strong {
+      display: block;
+      font-size: 2.5mm;
+    }
+
+    .hero-card .hero-portrait {
+      position: absolute;
+      left: 0;
+      right: auto;
+      top: -0.5mm;
+      width: 19mm;
+      height: 19mm;
+      border: 0.55mm solid #9a7a35;
+      border-radius: 50%;
       overflow: hidden;
+      background: rgba(255, 255, 255, 0.75);
+      box-shadow: 0 0 0 0.8mm #f4ecd4;
+      z-index: 3;
     }
 
     .hero-card .hero-portrait .illustration {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
     }
 
-    .hero-card .stats-table {
+    .hero-card .hero-body {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.8mm;
+      height: calc(100% - 16mm);
+      min-height: 0;
+    }
+
+    .hero-card .hero-stats {
+      display: grid;
       grid-template-columns: repeat(9, 1fr);
+      width: 64mm;
+      margin: 0 auto;
+    }
+
+    .hero-card .hero-stats .stat-header {
+      font-size: 1.4mm;
+    }
+
+    .hero-card .hero-stats .stat-value {
+      height: 2.8mm;
+      font-size: 1.9mm;
+    }
+
+    .hero-card .hero-combat-tables {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.2mm;
       width: 100%;
     }
 
-    .hero-card .stat-header {
-      font-size: 1.65mm;
+    .hero-card .hero-combat-tables .section-block {
+      border: 0.35mm solid var(--ink);
+      background: rgba(255, 255, 255, 0.58);
+      padding: 0.5mm;
     }
 
-    .hero-card .stat-value {
-      height: 3.2mm;
-      font-size: 2.2mm;
+    .hero-card .hero-combat-tables .section-title {
+      font-size: 2mm;
+      text-align: center;
+      border: none;
+      background: var(--ink);
+      color: var(--table-header-color);
+      padding: 0.35mm;
+      margin-bottom: 0.4mm;
     }
 
-    .hero-card .section-block {
-      padding: 0.3mm 0.4mm;
-      gap: 0.25mm;
+    .hero-card .hero-combat-tables .combat-grid {
+      grid-template-columns: 12mm repeat(12, 1fr) 6mm;
     }
 
-    .hero-card .section-title {
-      font-size: 1.9mm;
-      padding: 0.25mm 0.3mm;
-    }
-
-    .hero-card .combat-grid {
-      grid-template-columns: 12mm repeat(12, 1fr);
-      font-size: 1.55mm;
-    }
-
-    .hero-card .hero-distance-grid {
+    .hero-card .hero-combat-tables .hero-distance-grid {
       grid-template-columns: 12mm repeat(5, 1fr);
     }
 
-    .hero-card .cg-cell {
-      min-height: 2.2mm;
+    .hero-card .hero-bottom-tables {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1mm;
+      align-items: start;
+    }
+
+    .hero-card .hero-bottom-tables .section-block {
+      border: none;
+      border-top: 0.25mm solid var(--ink);
+      padding: 0.35mm 0.2mm 0;
+    }
+
+    .hero-card .hero-bottom-tables .section-title {
+      background: transparent;
+      color: var(--ink);
+      border: none;
+      font-size: 1.7mm;
+      padding: 0;
+      margin-bottom: 0.35mm;
+    }
+
+    .hero-card .hero-note,
+    .hero-card .equipment-content {
       font-size: 1.55mm;
-      padding: 0.15mm 0;
+      line-height: 1.12;
+    }
+
+    .hero-card .hero-bottom .combat-grid {
+      grid-template-columns: 10mm repeat(12, 1fr) 6mm;
+      font-size: 1.35mm;
+    }
+
+    .hero-card .hero-bottom .hero-distance-grid {
+      grid-template-columns: 10mm repeat(5, 1fr);
+    }
+
+    .hero-card .hero-bottom .cg-cell {
+      min-height: 1.8mm;
+      font-size: 1.25mm;
+    }
+
+    .hero-card .hero-stats.stats-table {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      width: 100%;
+      margin: 1mm 0;
+    }
+
+    .hero-card .hero-stats.stats-table .stat-cell {
+      padding: 0.2mm;
+      text-align: center;
+    }
+
+    .hero-card .hero-stats.stats-table .stat-header {
+      font-weight: 700;
+      font-size: 1.6mm;
+      border-bottom: 0.15mm solid var(--ink);
+    }
+
+    .hero-card .hero-stats.stats-table .stat-value {
+      font-size: 1.4mm;
+    }
+
+    .hero-card .hero-tables {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1mm;
     }
 
     .hero-card .hero-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-      font-size: 1.65mm;
-      line-height: 1.05;
+      font-size: 1.45mm;
     }
 
-    .hero-card .hero-table th {
-      background: var(--ink);
-      color: var(--table-header-color);
-      font-size: 1.55mm;
-      padding: 0.25mm;
-      text-align: left;
-    }
-
+    .hero-card .hero-table th,
     .hero-card .hero-table td {
-      padding: 0.25mm;
-      vertical-align: top;
-      border-bottom: 0.1mm solid var(--ink);
-      overflow-wrap: break-word;
+      padding: 0.18mm 0.25mm;
     }
 
-    .hero-card .hero-table th:first-child,
-    .hero-card .hero-table td:first-child {
-      width: 38%;
+    .hero-card .hero-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.2mm;
+      flex: 1;
+      min-height: 0;
     }
 
-    .hero-card .hero-detail-column {
-      display: flex;
-      flex-direction: column;
-      gap: 0.7mm;
+    .hero-card .hero-bottom .section-block {
+      min-height: 0;
+      border: none;
+      padding: 0;
     }
 
-    .hero-card .hero-note {
-      margin: 0;
-      font-size: 1.75mm;
-      line-height: 1.12;
+    .hero-card .hero-bottom .section-title {
+      font-size: 1.7mm;
+      background: transparent;
+      color: var(--ink);
+      border-bottom: 0.25mm solid var(--ink);
+      padding: 0 0 0.35mm;
+      margin-bottom: 0.35mm;
     }
 
+    .hero-card .hero-note,
     .hero-card .equipment-content {
-      font-size: 1.75mm;
+      font-size: 1.55mm;
       line-height: 1.12;
+    }
+
+    .hero-card .hero-bottom .combat-grid {
+      grid-template-columns: 10mm repeat(12, 1fr) 6mm;
+      font-size: 1.35mm;
+    }
+
+    .hero-card .hero-bottom .hero-distance-grid {
+      grid-template-columns: 10mm repeat(5, 1fr);
+    }
+
+    .hero-card .hero-bottom .cg-cell {
+      min-height: 1.8mm;
+      font-size: 1.25mm;
     }
   </style>
 
   <div class="card-content">
-    <div class="front-layout">
-      <div class="front-main">
-        <div class="front-columns">
-          <div class="left-column">
-            <div class="hero-name">{{ frontCard.title }}</div>
-            <div class="subtitle hero-subtitle">{{ frontCard.subtitle }}</div>
+    <header class="hero-header">
+      <div class="hero-title-wrap">
+        <div class="hero-name">{{ frontCard.title }}</div>
+        <div class="subtitle hero-subtitle">{{ frontCard.subtitle }}</div>
+      </div>
 
-            <div class="hero-portrait">
-              <img class="illustration" src="{{ frontCard.image }}" alt="{{ frontCard.title }}" />
-            </div>
-          </div>
+      <div class="hero-portrait">
+        <img class="illustration" src="{{ frontCard.image }}" alt="{{ frontCard.title }}" />
+      </div>
+    </header>
 
-          <div class="right-column">
-            <section class="section">
-              <div class="stats-table">
-                <div class="stat-cell stat-header">HA</div>
-                <div class="stat-cell stat-header">HP</div>
-                <div class="stat-cell stat-header">F</div>
-                <div class="stat-cell stat-header">D</div>
-                <div class="stat-cell stat-header">V</div>
-                <div class="stat-cell stat-header">B</div>
-                <div class="stat-cell stat-header">I</div>
-                <div class="stat-cell stat-header">H</div>
-                <div class="stat-cell stat-header">PD</div>
+    <div class="hero-body">
+      <div class="hero-stats stats-table">
+        <div class="stat-cell stat-header">HA</div>
+        <div class="stat-cell stat-header">HP</div>
+        <div class="stat-cell stat-header">F</div>
+        <div class="stat-cell stat-header">D</div>
+        <div class="stat-cell stat-header">V</div>
+        <div class="stat-cell stat-header">B</div>
+        <div class="stat-cell stat-header">I</div>
+        <div class="stat-cell stat-header">H</div>
+        <div class="stat-cell stat-header">PD</div>
 
-                <div class="stat-cell stat-value">{{ frontCard.sections.stats.HA }}</div>
-                <div class="stat-cell stat-value">{{ frontCard.sections.stats.HP }}</div>
-                <div class="stat-cell stat-value">{{ frontCard.sections.stats.F }}</div>
-                <div class="stat-cell stat-value">{{ frontCard.sections.stats.D }}</div>
-                <div class="stat-cell stat-value">{{ frontCard.sections.stats.V }}</div>
-                <div class="stat-cell stat-value">{{ frontCard.sections.stats.B }}</div>
-                <div class="stat-cell stat-value">{{ frontCard.sections.stats.I }}</div>
-                <div class="stat-cell stat-value">{{ frontCard.sections.stats.H }}</div>
-                <div class="stat-cell stat-value">{{ frontCard.sections.stats.PD }}</div>
-              </div>
-            </section>
+        <div class="stat-cell stat-value">{{ frontCard.sections.stats.HA }}</div>
+        <div class="stat-cell stat-value">{{ frontCard.sections.stats.HP }}</div>
+        <div class="stat-cell stat-value">{{ frontCard.sections.stats.F }}</div>
+        <div class="stat-cell stat-value">{{ frontCard.sections.stats.D }}</div>
+        <div class="stat-cell stat-value">{{ frontCard.sections.stats.V }}</div>
+        <div class="stat-cell stat-value">{{ frontCard.sections.stats.B }}</div>
+        <div class="stat-cell stat-value">{{ frontCard.sections.stats.I }}</div>
+        <div class="stat-cell stat-value">{{ frontCard.sections.stats.H }}</div>
+        <div class="stat-cell stat-value">{{ frontCard.sections.stats.PD }}</div>
+      </div>
 
-            <section class="section">
-              <div class="section-block">
-                <div class="section-title">Combate Cuerpo a Cuerpo</div>
-                {{ frontCard.sections.meleeCombatHtml }}
-              </div>
-            </section>
+      <div class="hero-combat-tables">
+        <div class="section-block">
+          <div class="section-title">Combate Cuerpo a Cuerpo</div>
+          {{ frontCard.sections.meleeCombatHtml }}
+        </div>
 
-            <section class="section">
-              <div class="section-block">
-                <div class="section-title">Combate a Distancia</div>
-                {{ frontCard.sections.distanceCombatHtml }}
-              </div>
-            </section>
+        <div class="section-block">
+          <div class="section-title">Combate a Distancia</div>
+          {{ frontCard.sections.distanceCombatHtml }}
+        </div>
+      </div>
 
-            <section class="section hero-detail-column">
-              <div class="section-block">
-                <div class="section-title">Armas</div>
-                <div class="equipment-content">{{ frontCard.sections.weaponsHtml }}</div>
-              </div>
+      <div class="hero-bottom-tables">
+        <div class="section-block">
+          <div class="section-title">Armas</div>
+          <div class="equipment-content">{{ frontCard.sections.weaponsHtml }}</div>
+        </div>
 
-              <div class="section-block">
-                <div class="section-title">Protección</div>
-                <div class="equipment-content">{{ frontCard.sections.protectionHtml }}</div>
-              </div>
+        <div class="section-block">
+          <div class="section-title">Protección</div>
+          <div class="equipment-content">{{ frontCard.sections.protectionHtml }}</div>
+        </div>
 
-              <div class="section-block">
-                <div class="section-title">Equipo / Notas</div>
-                <div class="equipment-content">
-                  {{ frontCard.sections.equipmentHtml }}
-                  {{ frontCard.sections.notesHtml }}
-                </div>
-              </div>
-            </section>
+        <div class="section-block">
+          <div class="section-title">Equipo / Notas</div>
+          <div class="equipment-content">
+            {{ frontCard.sections.equipmentHtml }}
+            {{ frontCard.sections.notesHtml }}
           </div>
         </div>
       </div>

@@ -164,23 +164,17 @@ def generar_combate_cuerpo_a_cuerpo(melee):
 
 def generar_combate_distancia(distance):
     """Genera la cuadrícula de combate a distancia del héroe."""
-    headers = ["Distancia", *range(1, 13)]
-    header_html = "".join(
-        f'<div class="cg-cell cg-header">{header}</div>'
-        for header in headers
-    )
-
     rolls = distance.get("rolls", []) if isinstance(distance, dict) else []
-    rolls_html = "".join(
+
+    values_html = "".join(
         f'<div class="cg-cell">{roll}</div>'
         for roll in rolls
     )
 
     return f"""
     <div class="combat-grid hero-distance-grid">
-        {header_html}
-        <div class="cg-cell cg-header">Tirada</div>
-        {rolls_html}
+        <div class="cg-cell cg-header">Distancia</div>
+        {values_html}
     </div>
     """
 
