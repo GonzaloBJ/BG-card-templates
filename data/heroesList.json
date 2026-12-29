@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "cardSize": "standardPerfect",
+    "isLandscapeCard": false,
+    "twoSidedCard": true,
+    "multipleCardPrintMatrix": "2x2",
+    "paperSize": "A4"
+  },
+  "backCard": [
+    {
+      "image": "../images/bg-heroes-card.png"
+    }
+  ],
+  "frontCard": [
+    {
+      "title": "Heinrich Lowen",
+      "subtitle": "Guerrero - Humano",
+      "image": "../images/heroes/heinrich-lowen.png",
+      "sections": {
+        "stats": {
+          "HA": 8,
+          "HP": 8,
+          "F": 6,
+          "D": 5,
+          "V": 8,
+          "B": 9,
+          "I": 9,
+          "H": 4,
+          "PD": 2
+        },
+        "meleeCombat": {
+          "rolls": [
+            2,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10
+          ]
+        },
+        "distanceCombat": {
+          "rolls": [
+            6,
+            7,
+            8,
+            19,
+            10
+          ]
+        },
+        "weapons": [
+          {
+            "type": "Espada",
+            "damage": 4,
+            "criticalFail": 1,
+            "criticalHit": 12
+          }
+        ],
+        "protection": [
+          {
+            "type": "Escudo",
+            "HP": -1,
+            "tough": 1,
+            "speed": 0
+          },
+          {
+            "type": "Cota de Malla",
+            "HP": -1,
+            "tough": 2,
+            "speed": -2
+          }
+        ],
+        "equipment": [
+        ]
+      }
+    },
+    {
+      "title": "Sven Hammerhelm",
+      "subtitle": "Enano",
+      "image": "../images/heroes/sven-hammerhelm.png",
+      "sections": {
+        "stats": {
+          "HA": 8,
+          "HP": 7,
+          "F": 6,
+          "D": 6,
+          "V": 6,
+          "B": 10,
+          "I": 7,
+          "H": 5,
+          "PD": 2
+        },
+        "meleeCombat": {
+          "rolls": [
+            2,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10
+          ]
+        },
+        "distanceCombat": {
+          "rolls": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "weapons": [
+          {
+            "type": "Martillo de Guerra",
+            "damage": 4,
+            "criticalFail": 1,
+            "criticalHit": 12
+          }
+        ],
+        "protection": [
+          {
+            "type": "Escudo",
+            "HP": -1,
+            "tough": 1,
+            "speed": 0
+          },
+          {
+            "type": "Cota de Cuero",
+            "HP": -1,
+            "tough": 1,
+            "speed": -1
+          }
+        ],
+        "equipment": [
+          "<strong>+2</strong> a la <em>Tirada de Dectar y Desactivar Trampas</em>."
+        ],
+        "notes": [
+          "Imposible impactar a <strong>36 >=</strong> de <em>Distancia</em>."
+        ]
+      }
+    },
+    {
+      "title": "Torallion Leafstar",
+      "subtitle": "Elfo",
+      "image": "../images/heroes/torallion-leafstar.png",
+      "sections": {
+        "stats": {
+          "HA": 9,
+          "HP": 9,
+          "F": 5,
+          "D": 5,
+          "V": 9,
+          "B": 9,
+          "I": 9,
+          "H": 4,
+          "PD": 2
+        },
+        "meleeCombat": {
+          "rolls": [
+            2,
+            2,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "distanceCombat": {
+          "rolls": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "weapons": [
+          {
+            "type": "Espada",
+            "damage": 3,
+            "criticalFail": 1,
+            "criticalHit": 12
+          },
+          {
+            "type": "Arco Largo",
+            "distance": 48,
+            "damage": 4,
+            "criticalFail": 1,
+            "criticalHit": 12
+          }
+        ],
+        "protection": [
+        ],
+        "equipment": [
+          "<strong>+1</strong> a todas las <em>Tiradas de Sorpresa</em>.",
+          "<strong>6</strong> flechas."
+        ]
+      }
+    }
+  ]
+}
