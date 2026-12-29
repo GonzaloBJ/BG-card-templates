@@ -162,6 +162,99 @@ def generar_combate_cuerpo_a_cuerpo(melee):
     </div>
     """
 
+def generar_combate_distancia(distance):
+    """Genera la cuadrícula de combate a distancia del héroe."""
+    headers = ["Distancia", *range(1, 13)]
+    header_html = "".join(
+        f'<div class="cg-cell cg-header">{header}</div>'
+        for header in headers
+    )
+
+    rolls = distance.get("rolls", []) if isinstance(distance, dict) else []
+    rolls_html = "".join(
+        f'<div class="cg-cell">{roll}</div>'
+        for roll in rolls
+    )
+
+    return f"""
+    <div class="combat-grid hero-distance-grid">
+        {header_html}
+        <div class="cg-cell cg-header">Tirada</div>
+        {rolls_html}
+    </div>
+    """
+
+
+def generar_armas(weapons):
+    """Convierte el listado de armas en filas de tabla HTML."""
+    if not isinstance(weapons, list):
+        return ""
+
+    rows = []
+    for weapon in weapons:
+        detail_parts = []
+        if weapon.get("distance") is not None:
+            detail_parts.append(f'Distancia: {weapon["distance"]}')
+        if weapon.get("damage") is not None:
+            detail_parts.append(f'Daño: {weapon["damage"]}')
+        if weapon.get("criticalFail") is not None:
+            detail_parts.append(f'Fallo crítico: {weapon["criticalFail"]}')
+        if weapon.get("criticalHit") is not None:
+            detail_parts.append(f'Crítico: {weapon["criticalHit"]}')
+
+        rows.append(
+            f"""
+            <tr>
+                <td>{weapon.get('type', '')}</td>
+                <td>{' &nbsp; '.join(detail_parts)}</td>
+            </tr>
+            """
+        )
+
+    return f"""
+    <table class="hero-table">
+        <thead><tr><th>Arma</th><th>Características</th></tr></thead>
+        <tbody>{''.join(rows)}</tbody>
+    </table>
+    """
+
+
+def generar_protecciones(protection):
+    """Convierte el listado de protección en filas de tabla HTML."""
+    if not isinstance(protection, list):
+        return ""
+
+    rows = []
+    for item in protection:
+        details = []
+        for key, label in (("HP", "HP"), ("tough", "Dureza"), ("speed", "Velocidad")):
+            if item.get(key) is not None:
+                details.append(f"{label}: {item[key]:+d}" if isinstance(item[key], int) else f"{label}: {item[key]}")
+
+        rows.append(
+            f"""
+            <tr>
+                <td>{item.get('type', '')}</td>
+                <td>{' &nbsp; '.join(details)}</td>
+            </tr>
+            """
+        )
+
+    return f"""
+    <table class="hero-table">
+        <thead><tr><th>Protección</th><th>Modificadores</th></tr></thead>
+        <tbody>{''.join(rows)}</tbody>
+    </table>
+    """
+
+
+def generar_listado_html(items):
+    """Convierte una lista de textos en párrafos HTML."""
+    if not isinstance(items, list):
+        return ""
+    return "".join(f'<p class="hero-note">{item}</p>' for item in items)
+
+
 def unir_lista_inline(items):
     """Convierte una lista en texto separado por viñetas."""
     if not isinstance(items, list):
@@ -256,11 +349,22 @@ def transformar_secciones(data):
                 sections["meleeCombat"]
             )
 
-        if "components" in sections:
-            sections["components"] = unir_lista_html(sections["components"], "item-component")
+        if isinstance(sections.get("distanceCombat"), dict):
+            sections["distanceCombatHtml"] = generar_combate_distancia(
+                sections["distanceCombat"]
+            )
 
-        if "effects" in sections:
-            sections["effects"] = unir_lista_html(sections["effects"])
+        if "weapons" in sections:
+            sections["weaponsHtml"] = generar_armas(sections["weapons"])
+
+        if "protection" in sections:
+            sections["protectionHtml"] = generar_protecciones(sections["protection"])
+
+        if "equipment" in sections:
+            sections["equipmentHtml"] = generar_listado_html(sections["equipment"])
+
+        if "notes" in sections:
+            sections["notesHtml"] = generar_listado_html(sections["notes"])
 
         sections["costIndicator"] = generar_indicador_coste(
             sections.get("cost")

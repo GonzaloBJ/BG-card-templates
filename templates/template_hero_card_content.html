@@ -1,0 +1,222 @@
+<article class="card front hero-card">
+  <style>
+    .hero-card .front-layout {
+      grid-template-columns: 1fr !important;
+    }
+
+    .hero-card .front-columns {
+      gap: 1.2mm !important;
+      grid-template-columns: 0.48fr 1fr !important;
+      height: 100%;
+    }
+
+    .hero-card .left-column,
+    .hero-card .right-column {
+      min-height: 0;
+    }
+
+    .hero-card .hero-name {
+      text-align: center;
+      font-family: var(--font-title);
+      font-size: 3mm;
+      font-weight: 900;
+      line-height: 1.05;
+      text-transform: uppercase;
+      border-bottom: 0.3mm solid var(--ink);
+      padding-bottom: 0.8mm;
+      margin-bottom: 0.8mm;
+    }
+
+    .hero-card .hero-subtitle {
+      text-align: center;
+      width: auto !important;
+      margin: 0 auto 1mm;
+      font-size: 2mm;
+    }
+
+    .hero-card .hero-portrait {
+      height: 54mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-card .hero-portrait .illustration {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .hero-card .stats-table {
+      grid-template-columns: repeat(9, 1fr);
+      width: 100%;
+    }
+
+    .hero-card .stat-header {
+      font-size: 1.65mm;
+    }
+
+    .hero-card .stat-value {
+      height: 3.2mm;
+      font-size: 2.2mm;
+    }
+
+    .hero-card .section-block {
+      padding: 0.3mm 0.4mm;
+      gap: 0.25mm;
+    }
+
+    .hero-card .section-title {
+      font-size: 1.9mm;
+      padding: 0.25mm 0.3mm;
+    }
+
+    .hero-card .combat-grid {
+      grid-template-columns: 12mm repeat(12, 1fr);
+      font-size: 1.55mm;
+    }
+
+    .hero-card .hero-distance-grid {
+      grid-template-columns: 12mm repeat(5, 1fr);
+    }
+
+    .hero-card .cg-cell {
+      min-height: 2.2mm;
+      font-size: 1.55mm;
+      padding: 0.15mm 0;
+    }
+
+    .hero-card .hero-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 1.65mm;
+      line-height: 1.05;
+    }
+
+    .hero-card .hero-table th {
+      background: var(--ink);
+      color: var(--table-header-color);
+      font-size: 1.55mm;
+      padding: 0.25mm;
+      text-align: left;
+    }
+
+    .hero-card .hero-table td {
+      padding: 0.25mm;
+      vertical-align: top;
+      border-bottom: 0.1mm solid var(--ink);
+      overflow-wrap: break-word;
+    }
+
+    .hero-card .hero-table th:first-child,
+    .hero-card .hero-table td:first-child {
+      width: 38%;
+    }
+
+    .hero-card .hero-detail-column {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7mm;
+    }
+
+    .hero-card .hero-note {
+      margin: 0;
+      font-size: 1.75mm;
+      line-height: 1.12;
+    }
+
+    .hero-card .equipment-content {
+      font-size: 1.75mm;
+      line-height: 1.12;
+    }
+  </style>
+
+  <div class="card-content">
+    <div class="front-layout">
+      <div class="front-main">
+        <div class="front-columns">
+          <div class="left-column">
+            <div class="hero-name">{{ frontCard.title }}</div>
+            <div class="subtitle hero-subtitle">{{ frontCard.subtitle }}</div>
+
+            <div class="hero-portrait">
+              <img class="illustration" src="{{ frontCard.image }}" alt="{{ frontCard.title }}" />
+            </div>
+          </div>
+
+          <div class="right-column">
+            <section class="section">
+              <div class="stats-table">
+                <div class="stat-cell stat-header">HA</div>
+                <div class="stat-cell stat-header">HP</div>
+                <div class="stat-cell stat-header">F</div>
+                <div class="stat-cell stat-header">D</div>
+                <div class="stat-cell stat-header">V</div>
+                <div class="stat-cell stat-header">B</div>
+                <div class="stat-cell stat-header">I</div>
+                <div class="stat-cell stat-header">H</div>
+                <div class="stat-cell stat-header">PD</div>
+
+                <div class="stat-cell stat-value">{{ frontCard.sections.stats.HA }}</div>
+                <div class="stat-cell stat-value">{{ frontCard.sections.stats.HP }}</div>
+                <div class="stat-cell stat-value">{{ frontCard.sections.stats.F }}</div>
+                <div class="stat-cell stat-value">{{ frontCard.sections.stats.D }}</div>
+                <div class="stat-cell stat-value">{{ frontCard.sections.stats.V }}</div>
+                <div class="stat-cell stat-value">{{ frontCard.sections.stats.B }}</div>
+                <div class="stat-cell stat-value">{{ frontCard.sections.stats.I }}</div>
+                <div class="stat-cell stat-value">{{ frontCard.sections.stats.H }}</div>
+                <div class="stat-cell stat-value">{{ frontCard.sections.stats.PD }}</div>
+              </div>
+            </section>
+
+            <section class="section">
+              <div class="section-block">
+                <div class="section-title">Combate Cuerpo a Cuerpo</div>
+                {{ frontCard.sections.meleeCombatHtml }}
+              </div>
+            </section>
+
+            <section class="section">
+              <div class="section-block">
+                <div class="section-title">Combate a Distancia</div>
+                {{ frontCard.sections.distanceCombatHtml }}
+              </div>
+            </section>
+
+            <section class="section hero-detail-column">
+              <div class="section-block">
+                <div class="section-title">Armas</div>
+                <div class="equipment-content">{{ frontCard.sections.weaponsHtml }}</div>
+              </div>
+
+              <div class="section-block">
+                <div class="section-title">Protección</div>
+                <div class="equipment-content">{{ frontCard.sections.protectionHtml }}</div>
+              </div>
+
+              <div class="section-block">
+                <div class="section-title">Equipo / Notas</div>
+                <div class="equipment-content">
+                  {{ frontCard.sections.equipmentHtml }}
+                  {{ frontCard.sections.notesHtml }}
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+{{ TWO_SIDED }}
+<article class="card back hero-card-back">
+  <div class="card-content">
+    <div class="back-body">
+      <div class="illustration-wrap">
+        <img class="illustration" src="{{ backCard.image }}" alt="Reverso de héroe" />
+      </div>
+    </div>
+  </div>
+</article>

@@ -1,7 +1,7 @@
 {
   "meta": {
     "cardSize": "standardPerfect",
-    "isLandscapeCard": false,
+    "isLandscapeCard": true,
     "twoSidedCard": true,
     "multipleCardPrintMatrix": "2x2",
     "paperSize": "A4"

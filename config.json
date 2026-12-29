@@ -32,6 +32,11 @@
             "template": "template_item_card_content.html",
             "output": "cartas_SPELL_LIST.html"
         },
+        "2": {
+            "json": "heroesList.json",
+            "template": "template_hero_card_content.html",
+            "output": "cartas_HEROES_LIST.html"
+        },
         "6": {
             "json": "enemiesTracker.json",
             "template": "template_enemies_tracker_card.html",
